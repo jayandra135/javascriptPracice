@@ -1,0 +1,130 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="parent">
+      <button id="child">click me</button>
+    </div>
+
+    <script>
+      //memoization
+
+      function memoization() {
+        const cache = {};
+
+        return function (n) {
+          if (cache[n]) {
+            console.log("From cache");
+            return cache[n];
+          }
+
+          console.log("calculating..");
+          const result = n * n;
+          cache[n] = result;
+
+          console.log("cache[n]", cache);
+
+          return cache[n];
+        };
+      }
+
+      const square = memoization();
+      console.log("square", square(5));
+      console.log("square", square(5));
+      console.log("square", square(5));
+
+      //shallow copy
+
+      //   const obj1 = {
+      //     name: "john",
+      //     city: {
+      //       name: "mumbai",
+      //     },
+      //   };
+
+      //const obj2 = obj1;
+      //   const obj2 = { ...obj1 }; //shallow copy
+
+      //   obj2.city.name = "satara";
+
+      //   console.log("obj2", obj1.city.name);
+
+      //   // deep copy
+      //   const obj3 = {
+      //     name: "jay",
+      //     city: {
+      //       name: "pune",
+      //     },
+      //   };
+
+      //   const obj4 = structuredClone(obj3);
+
+      //   obj4.name = "mike";
+
+      //   console.log("obj3", obj3.name);
+      //   console.log("obj4", obj4.name);
+
+      //   document.getElementById("parent").addEventListener(
+      //     "click",
+      //     (e) => {
+      //       e.stopPropagation();
+      //       console.log("parent click");
+      //     },
+      //     true,
+      //   );
+      //   document.getElementById("child").addEventListener("click", (e) => {
+      //     // e.stopPropagation();
+      //     console.log("child click");
+      //   });
+
+      //currying function
+
+      //   function mutiple(a, b) {
+      //     return a * b;
+      //   }
+
+      //   console.log(mutiple(3, 2)); //without currying
+      //   console.log(mutiple(3, 4));
+      //   console.log(mutiple(3, 7));
+
+      //   //with currying
+
+      //   function multiplication(a) {
+      //     return function (b) {
+      //       return a * b;
+      //     };
+      //   }
+
+      //   const double = multiplication(2);
+      //   console.log(double(3));
+      //   console.log(double(4));
+      //   console.log(double(5));
+
+      // closuer
+
+      //   function bankAccount() {
+      //     let bal = 1000;
+
+      //     return {
+      //       deposit(num) {
+      //         bal += num;
+      //         console.log("deposit", bal);
+      //       },
+
+      //       withdraw(num) {
+      //         bal -= num;
+      //         console.log("withdraw", bal);
+      //       },
+      //     };
+      //   }
+
+      //   const account = bankAccount();
+
+      //   account.deposit(500);
+      //   account.withdraw(200);
+    </script>
+  </body>
+</html>

@@ -2,39 +2,41 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="script.js"></script>
+    <!-- <script src="timespace.js"></script> -->
     <title>Document</title>
   </head>
   <body>
     <div id="parent">
-      <button id="child">click me</button>
+      <!-- <button id="child">click me</button> -->
     </div>
 
     <script>
       //memoization
 
-      function memoization() {
-        const cache = {};
+      // function memoization() {
+      //   const cache = {};
 
-        return function (n) {
-          if (cache[n]) {
-            console.log("From cache");
-            return cache[n];
-          }
+      //   return function (n) {
+      //     if (cache[n]) {
+      //       console.log("From cache");
+      //       return cache[n];
+      //     }
 
-          console.log("calculating..");
-          const result = n * n;
-          cache[n] = result;
+      //     console.log("calculating..");
+      //     const result = n * n;
+      //     cache[n] = result;
 
-          console.log("cache[n]", cache);
+      //     console.log("cache[n]", cache);
 
-          return cache[n];
-        };
-      }
+      //     return cache[n];
+      //   };
+      // }
 
-      const square = memoization();
-      console.log("square", square(5));
-      console.log("square", square(5));
-      console.log("square", square(5));
+      // const square = memoization();
+      // console.log("square", square(5));
+      // console.log("square", square(5));
+      // console.log("square", square(5));
 
       //shallow copy
 

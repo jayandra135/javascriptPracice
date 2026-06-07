@@ -1,0 +1,237 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        /* align-items: center; */
+      }
+      .formdiv {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        border-radius: 2px;
+        border: 1px solid black;
+        padding: 5px;
+        width: 400px;
+        height: fit-content;
+
+        margin-top: 50px;
+      }
+      .blockdiv {
+        display: flex;
+        flex-direction: column;
+
+        gap: 10px;
+        justify-content: start;
+      }
+      .inputcheckbox {
+        width: fit-content;
+      }
+      .submitbtn {
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+      }
+      .submitbtn button {
+        cursor: pointer;
+      }
+      .error {
+        color: red;
+        font-size: 14px;
+      }
+      .commonError {
+        color: red;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <form class="formdiv" onsubmit="submitForm(event)" method="post">
+      <div class="blockdiv">
+        <label>Fist Name</label>
+        <input type="text" name="fname" id="fname" />
+        <span class="error" id="fnameError"></span>
+      </div>
+      <div class="blockdiv">
+        <label>Last Name</label>
+        <input type="text" name="lname" id="lname" />
+        <span class="error" id="lnameError"></span>
+      </div>
+      <div class="blockdiv">
+        <label>Email</label>
+        <input type="email" name="email" id="email" />
+        <span class="error" id="emailError"></span>
+      </div>
+      <div class="blockdiv">
+        <label>Password</label>
+        <input
+          type="password"
+          name="password"
+          id="password"
+          autocomplete="new-password"
+        />
+        <span class="error" id="passError"></span>
+      </div>
+      <div class="blockdiv">
+        <label>Gender</label>
+        <select id="gender">
+          <option value="">Select Gender</option>
+
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+        <span class="error" id="genderError"></span>
+      </div>
+      <div class="blockdiv">
+        <label>Hobbies</label>
+        <div>
+          <label>coding</label>
+          <input type="radio" name="hobby" value="coding" />
+          <label>travelling</label>
+          <input type="radio" name="hobby" value="travelling" />
+        </div>
+        <span class="error" id="hobbyError"></span>
+      </div>
+      <div class="blockdiv">
+        <label>Terms Condition</label>
+        <input type="checkbox" class="inputcheckbox" name="terms" id="terms" />
+        <span class="error" id="termsError"></span>
+      </div>
+      <div class="commonError"></div>
+      <div class="submitbtn">
+        <button type="submit">Submit</button>
+        <button type="reset">Clear</button>
+      </div>
+    </form>
+
+    <script>
+      function submitForm(event) {
+        event.preventDefault();
+        const fname = document.querySelector("#fname")?.value.trim();
+        const lname = document.querySelector("#lname")?.value.trim();
+        const email = document.querySelector("#email")?.value.trim();
+        const password = document.querySelector("#password")?.value.trim();
+        const gender = document.querySelector("#gender")?.value;
+        const hobby = document.querySelector(
+          'input[name="hobby"]:checked',
+        )?.value;
+        const terms = document.querySelector("#terms")?.checked;
+        const commonError = document.querySelector(".commonError");
+
+        // Clear old errors
+        document.querySelector("#fnameError").textContent = "";
+        document.querySelector("#lnameError").textContent = "";
+        document.querySelector("#emailError").textContent = "";
+        document.querySelector("#passError").textContent = "";
+        document.querySelector("#genderError").textContent = "";
+        document.querySelector("#hobbyError").textContent = "";
+        document.querySelector("#termsError").textContent = "";
+
+        commonError.textContent = "";
+
+        const nameRegex = /^[A-Za-z\s]+$/;
+        const passwordRegex =
+          /^(?=.*[0-9])(?=.*[!@#$%^&*])[A-Za-z0-9!@#$%^&*]{6,}$/;
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        let isValid = true;
+
+        const requiredFields = [
+          {
+            value: fname,
+            errorId: "#fnameError",
+            message: "First Name is required!",
+          },
+          {
+            value: lname,
+            errorId: "#lnameError",
+            message: "Last Name is required!",
+          },
+          {
+            value: email,
+            errorId: "#emailError",
+            message: "Email  is required!",
+          },
+          {
+            value: password,
+            errorId: "#passError",
+            message: "password is required!",
+          },
+          {
+            value: gender,
+            errorId: "#genderError",
+            message: "gender is required!",
+          },
+          {
+            value: hobby,
+            errorId: "#hobbyError",
+            message: "hobby is required!",
+          },
+          {
+            value: terms,
+            errorId: "#termsError",
+            message: "terms is required!",
+          },
+        ];
+
+        requiredFields.forEach((field) => {
+          if (!field.value) {
+            document.querySelector(field.errorId).textContent = field.message;
+            isValid = false;
+          }
+        });
+
+        const validationRegex = [
+          {
+            condition: !nameRegex.test(fname),
+            errorId: "#fnameError",
+            message: "First Name only contain letters",
+          },
+          {
+            condition: !nameRegex.test(lname),
+            errorId: "#lnameError",
+            message: "last Name only contain letters",
+          },
+          {
+            condition: !passwordRegex.test(password),
+            errorId: "#passError",
+            message:
+              "Password must be at least 6 characters and contain 1 number and 1 special character",
+          },
+          {
+            condition: !emailRegex.test(email),
+            errorId: "#emailError",
+            message: "Please enter a valid email address",
+          },
+        ];
+
+        validationRegex.forEach((field) => {
+          if (field.condition) {
+            document.querySelector(field.errorId).textContent = field.message;
+
+            isValid = false;
+          }
+        });
+
+        if (!isValid) return;
+
+        const payload = {
+          fname: fname,
+          lname: lname,
+          email: email,
+          password: password,
+          gender: gender,
+          terms: terms,
+          hobby: hobby,
+        };
+
+        console.log("payload", payload);
+      }
+    </script>
+  </body>
+</html>
